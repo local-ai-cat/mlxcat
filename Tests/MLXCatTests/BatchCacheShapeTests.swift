@@ -137,6 +137,27 @@ final class BatchCacheShapeTests: XCTestCase {
         }
     }
 
+    /// The synthetic test above writes a five-entry metaState. The real
+    /// RotatingKVCache has written six since mlx-swift-lm #453 (capacity origin)
+    /// and writes seven or eight from 3.33 (wrapped flag, rewind capacity), so a
+    /// merge of a real wrapped ring must restore temporal order too.
+    func testMergeRestoresTemporalOrderForRealWrappedRotatingKVCache() throws {
+        let rotating = RotatingKVCache(maxSize: 4, keep: 0)
+        for token in 0 ..< 6 {
+            _ = rotating.update(
+                keys: MLXArray(Int32(token)).reshaped([1, 1, 1, 1]),
+                values: MLXArray(Int32(token + 10)).reshaped([1, 1, 1, 1])
+            )
+        }
+        XCTAssertGreaterThan(rotating.metaState.count, 5, "the real cache's metadata shape")
+        XCTAssertEqual(rotating.state[0].asArray(Int.self), [4, 5, 2, 3], "the ring has wrapped")
+
+        let batch = try BatchKVCache.merge([rotating])
+
+        XCTAssertEqual(batch.state[0].asArray(Int.self), [2, 3, 4, 5])
+        XCTAssertEqual(batch.state[1].asArray(Int.self), [12, 13, 14, 15])
+    }
+
     func testSlidingWindowMaskIgnoresLeftPaddingForMixedLengthRows() throws {
         let mask = try XCTUnwrap(CausalMask.create(
             n: 1,
