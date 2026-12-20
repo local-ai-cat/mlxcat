@@ -7,6 +7,13 @@ are tags on `main`.
 ## [Unreleased]
 
 ### Changed
+- **WhisperKit 1.2.0.** The revision pin on WhisperKit `main` (dcf3a00, 1 Jul)
+  becomes the exact tag 1.2.0 (18 Dec), which 1.x allows because it no longer
+  depends on swift-transformers. Upstream's accuracy fixes come with it (no
+  dropped speech on a late first timestamp, `noSpeechThreshold` honoured, a
+  throw when every VAD chunk fails) and three decoding defaults change for the
+  adapter: `maxInitialTimestamp` 1.0, `firstTokenLogProbThreshold` off,
+  `melCompute` on the CPU. `WhisperKitAdapterLiveTests` pass 5/5.
 - **MLX core 0.32.4.** `mlx-swift` moves to `15405f9` and `mlx-swift-lm` to
   `d28ad59` (both atlas-open-sources). The mlx-swift fork keeps strict
   Metal 3 compilation of the attention sources in their source, generated and
