@@ -69,16 +69,13 @@ let package = Package(
         // fail to load before it. Repin to a tag once upstream cuts one that
         // contains fd0f13b.
         .package(
-            // atlas-open-sources/mlx-swift-lm = upstream 37688d2 plus the focused
-            // Gemma4 per-row RoPE fix and its synthetic regression test. Its
-            // deployment-only commit resolves mlx-swift to the SAME
-            // atlas-open-sources URL the rest of this graph pins.
-            //
-            // Second of two stacked defects; the first was MLX's own RoPE
-            // dispatch grid, carried in atlas-open-sources/mlx. `GemmaRoPEOffsetProbeTests`
-            // gates both. Return to upstream if it takes the change.
+            // PROBE (2026-12-20): upstream 3.33.0 plus only the Gemma4 per-row RoPE
+            // fix and the deployment-only mlx-swift pin. It does NOT carry the fork's
+            // two Qwen parity commits (3123a08 gated-delta arithmetic, b984a96 fused
+            // rotary), which conflict with upstream's rework; Qwen3.5/3.8 exact
+            // parity against mlx-lm is therefore not expected to hold here.
             url: "https://github.com/atlas-open-sources/mlx-swift-lm.git",
-            revision: "d28ad596b78b6aad0672a533df63eb3b7e7b69d9"
+            revision: "0045bd5b805b80e7c2895c1d024fedd8a795c033"
         ),
         // Promotes the vendored core to MLX 0.32.4 and retains strict Metal 3
         // attention compilation in the source, generated and JIT forms.

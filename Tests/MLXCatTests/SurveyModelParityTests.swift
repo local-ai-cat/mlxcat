@@ -155,13 +155,17 @@ final class SurveyModelParityTests: XCTestCase {
             }
             linear.fusedInputProjectionEnabled = fused
         }
+        // mlx-swift-lm 3.33 reports these as optional: a model may have no layer of a kind.
+        guard let faIdx = text.faIdx, let ssmIdx = text.ssmIdx else {
+            throw XCTSkip("The survey trace needs a hybrid model with both attention kinds.")
+        }
         let faMask: MLXArray?
-        if case .array(let mask) = createAttentionMask(h: hidden, cache: caches[text.faIdx], returnArray: true) {
+        if case .array(let mask) = createAttentionMask(h: hidden, cache: caches[faIdx], returnArray: true) {
             faMask = mask
         } else {
             faMask = nil
         }
-        let ssmMask = createSSMMask(h: hidden, cache: caches[text.ssmIdx] as? MambaCache)
+        let ssmMask = createSSMMask(h: hidden, cache: caches[ssmIdx] as? MambaCache)
         for (index, layer) in layers.enumerated() {
             hidden = layer(hidden, attentionMask: faMask, ssmMask: ssmMask, cache: caches[index], positionIds: nil)
             compare("layer_\(index)", hidden)
