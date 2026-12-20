@@ -532,8 +532,13 @@ public final class BatchKVCache: KVCache, BatchPositionedKVCache {
         }
     }
 
+    /// The first five entries are keep, maxSize, step, offset, idx in every
+    /// mlx-swift-lm version. Later ones append: capacity origin (#453, six
+    /// entries), wrapped flag and rewind capacity (3.33, seven or eight).
+    private static let rotatingMetadataCounts = 5 ... 8
+
     private static func rotatingMetadata(from metaState: [String]) -> RotatingCacheMetadata? {
-        guard metaState.count == 5,
+        guard rotatingMetadataCounts.contains(metaState.count),
             let keep = Int(metaState[0]),
             Int(metaState[1]) != nil,
             Int(metaState[2]) != nil,
