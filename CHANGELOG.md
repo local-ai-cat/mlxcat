@@ -29,6 +29,12 @@ are tags on `main`.
   `scripts/build-metallib.sh` uses the same compiler wrapper.
 
 ### Fixed
+- **A wrapped sliding-window cache merges in temporal order again.**
+  `BatchKVCache.merge` only reordered a wrapped `RotatingKVCache` ring when its
+  metadata had exactly five entries; the real cache has written six since
+  mlx-swift-lm #453 (and seven or eight from 3.33), so the reorder was skipped
+  and merged rows kept ring order. Five to eight entries are accepted now, and a
+  test wraps a real `RotatingKVCache` instead of a synthetic one.
 - **A sessionless chat keeps one prompt cache, not one per publish.** The
   prefix store appended a new anonymous slot at every publish (the prompt,
   every 256 tokens, the finish) and every next turn, so a client that sends no
