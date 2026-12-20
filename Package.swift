@@ -77,14 +77,16 @@ let package = Package(
             // Second of two stacked defects; the first was MLX's own RoPE
             // dispatch grid, carried in atlas-open-sources/mlx. `GemmaRoPEOffsetProbeTests`
             // gates both. Return to upstream if it takes the change.
+            // f06888f = d28ad59 plus only the mlx-swift move below.
             url: "https://github.com/atlas-open-sources/mlx-swift-lm.git",
-            revision: "d28ad596b78b6aad0672a533df63eb3b7e7b69d9"
+            revision: "f06888f43dde1b6c5fc5352ff1b25022c13accfc"
         ),
-        // Promotes the vendored core to MLX 0.32.4 and retains strict Metal 3
-        // attention compilation in the source, generated and JIT forms.
+        // Upstream mlx-swift 0.33.1 with the vendored core at MLX 0.32.5, keeping
+        // strict Metal 3 attention compilation in the source, generated and JIT
+        // forms (tools/test-metal3-attention.py) and the precise macOS metallib.
         .package(
             url: "https://github.com/atlas-open-sources/mlx-swift",
-            revision: "15405f9642a6da7877c9964a688c807a641c100e"
+            revision: "dffebaa4723f1e897492f347e4c80770f73203e8"
         ),
         // Same URL+version as the Local AI Chat app pins — one URL per package
         // identity across the combined graph (SwiftPM escalates the mismatch to
