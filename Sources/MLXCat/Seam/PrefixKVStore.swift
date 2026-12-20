@@ -193,13 +193,16 @@ public final class BlockAwarePrefixKVStore: PrefixKVStore, @unchecked Sendable {
         switch layer.className {
         case "RotatingKVCache":
             let meta = layer.metaState
+            // mlx-swift-lm 3.33 appends a wrapped flag (7) and a rewind capacity (8).
             guard layer.state.count == 2, layer.state.allSatisfy({ $0.ndim == 4 }),
-                meta.count == 5 || meta.count == 6,
+                (5 ... 8).contains(meta.count),
                 let keep = Int(meta[0]), let capacity = Int(meta[1]),
                 let step = Int(meta[2]), let offset = Int(meta[3]), let index = Int(meta[4]),
                 keep >= 0, capacity > keep, step > 0, offset >= 0, index >= 0,
                 layer.state.allSatisfy({ index <= $0.dim(2) }),
-                meta.count == 5 || ["modelNative", "requested"].contains(meta[5])
+                meta.count == 5 || ["modelNative", "requested"].contains(meta[5]),
+                meta.count < 7 || Bool(meta[6]) != nil,
+                meta.count < 8 || (Int(meta[7]).map { $0 >= 0 } ?? false)
             else { throw PrefixKVStoreError.unsupportedLayerState }
             let cache = RotatingKVCache(maxSize: capacity, keep: keep, step: step)
             cache.state = layer.state
