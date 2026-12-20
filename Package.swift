@@ -92,11 +92,13 @@ let package = Package(
         // upstream 3.31.4 (2026-07-19): upstream now ships gemma4_unified natively.
         .package(url: "https://github.com/atlas-open-sources/swift-transformers", revision: "089cb3f02a1718b2943c7e7c4553876cd51a75d1"),
         .package(url: "https://github.com/huggingface/swift-jinja.git", from: "2.0.0"),
-        // Pinned to main by revision: tagged releases (≤0.17) pin swift-transformers
-        // <1.2 which conflicts with mlx-swift-lm's ≥1.3; main dropped the dep.
+        // v1.2.0 (2026-12-18) is the first tag after the old main pin (dcf3a00) that we
+        // can take: tagged releases ≤0.17 pinned swift-transformers <1.2, and 1.x has no
+        // swift-transformers dependency at all. Pinned exact, like the revision before
+        // it, so the Cat's app pin can match it one-for-one.
         .package(
             url: "https://github.com/argmaxinc/WhisperKit",
-            revision: "dcf3a00f0ae4d5b57bc0aad92063b102b70d5fd1"
+            exact: "1.2.0"
         ),
     ],
     targets: [
