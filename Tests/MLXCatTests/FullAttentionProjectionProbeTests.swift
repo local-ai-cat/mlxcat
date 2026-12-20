@@ -54,7 +54,8 @@ final class FullAttentionProjectionProbeTests: XCTestCase {
             for (step, input) in sequence.enumerated() {
                 var hidden = text.embedTokens(input)
                 let mask: MLXArray?
-                if case .array(let causal) = createAttentionMask(h: hidden, cache: caches[text.faIdx], returnArray: true) {
+                let faIdx = try XCTUnwrap(text.faIdx, "mlx-swift-lm 3.33 reports faIdx as optional")
+                if case .array(let causal) = createAttentionMask(h: hidden, cache: caches[faIdx], returnArray: true) {
                     mask = causal
                 } else {
                     mask = nil

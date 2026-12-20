@@ -1,3 +1,7 @@
+// PROBE (mlx-swift-lm 3.33): this test drives the fork-only gatedDeltaUpdate(referenceRounding:)
+// from atlas-open-sources 3123a08, which the 3.33 probe does not carry. Compiled out until the
+// Qwen parity commits are re-derived on 3.33 (fish mlxcat-mlx-swift-lm-3-33-rebase).
+#if MLXCAT_FORK_GATED_DELTA_REFERENCE
 import Foundation
 import MLX
 import MLXCatNative
@@ -61,3 +65,4 @@ final class GatedDeltaProjectionProbeTests: XCTestCase {
         print("GDN \(label) \(actual.size - differences)/\(actual.size) exact")
     }
 }
+#endif
