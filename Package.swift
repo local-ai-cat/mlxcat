@@ -90,7 +90,7 @@ let package = Package(
         // identity across the combined graph (SwiftPM escalates the mismatch to
         // an error in future versions). Moved off the atlas-open-sources fork to
         // upstream 3.31.4 (2026-07-19): upstream now ships gemma4_unified natively.
-        .package(url: "https://github.com/atlas-open-sources/swift-transformers", revision: "089cb3f02a1718b2943c7e7c4553876cd51a75d1"),
+        .package(url: "https://github.com/atlas-open-sources/swift-transformers", revision: "894559b449ec83a0344eff4ebbcbd67ed6fbc5b3"),
         .package(url: "https://github.com/huggingface/swift-jinja.git", from: "2.0.0"),
         // v1.2.0 (2026-12-18) is the first tag after the old main pin (dcf3a00) that we
         // can take: tagged releases ≤0.17 pinned swift-transformers <1.2, and 1.x has no
